@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Kantumruy+Pro:wght@350;400;550;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Outfit:wght@400;500;600;700;800&family=Roboto+Slab:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Merriweather", "Inter", "Kantumruy Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Roboto Slab", "Outfit", "Kantumruy Pro", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Base style setups for beautiful smooth scrolling and screen select */
+html, body {
+  font-family: "Kantumruy Pro", "Inter", sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Print CSS to make sure PDF generation formats exactly like a professional A4 physical paper resume */
+@media print {
+  /* Hide all interactive elements, footers, sidebars, floating widgets, and tab selectors */
+  #navbar,
+  #cv-nav-header,
+  #site-footer,
+  #chat-assistant-container,
+  #cv-photo-editor-well,
+  #cv-builder-workspace > div:first-child, /* Workspace outer header */
+  .lg\:col-span-4, /* Right-side interactive ATS sidebar */
+  .template-selectors,
+  .template-selectors *,
+  button,
+  footer,
+  header,
+  nav,
+  input[type="file"] {
+    display: none !important;
+  }
+
+  /* Clear all spacing, offsets, borders, and margins of the root application containers */
+  html, body, #root, #cv-match-app-core, main, #cv-builder-workspace {
+    background: white !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: none !important;
+    width: 210mm !important;
+    max-width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: static !important;
+    overflow: visible !important;
+  }
+
+  /* Specify page size as portrait A4 with thin natural margins managed by standard print spoolers */
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  /* Ensure the template containers stretch up to exactly cover A4 dimension sheets */
+  #physical-cv-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    width: 210mm !important;
+    min-width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    padding: 18mm 16mm !important; /* Premium professional margins */
+    margin: 0 !important;
+    background: white !important;
+    color: #0f172a !important;
+    box-sizing: border-box !important;
+    page-break-inside: avoid !important;
+    overflow: hidden !important;
+  }
+
+  /* Exclude grids/gaps collapse on print view, force grid layout structures */
+  .grid {
+    display: grid !important;
+  }
+  .grid-cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+  }
+  .md\:col-span-4 {
+    grid-column: span 4 / span 4 !important;
+  }
+  .md\:col-span-8 {
+    grid-column: span 8 / span 8 !important;
+  }
+
+  /* Force background colors and background-gradients onto the exported paper */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* Keep Slate Designer template high-contrast dark if printed to preserve design aesthetics */
+  #physical-cv-sheet.bg-slate-950 {
+    background: #090d16 !important;
+    color: #f1f5f9 !important;
+  }
+  #physical-cv-sheet.bg-slate-950 * {
+    color: #f1f5f9 !important;
+  }
+  #physical-cv-sheet.bg-slate-950 .text-slate-400 {
+    color: #94a3b8 !important;
+  }
+  #physical-cv-sheet.bg-slate-950 .text-violet-400 {
+    color: #a78bfa !important;
+  }
+  #physical-cv-sheet.bg-slate-950 .border-slate-800 {
+    border-color: #1e293b !important;
+  }
+  #physical-cv-sheet.bg-slate-950 .bg-slate-900 {
+    background: #111827 !important;
+  }
+}

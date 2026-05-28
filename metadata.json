@@ -1,0 +1,6 @@
+{
+  "name": "CV Match AI",
+  "description": "A premium AI-powered career platform for professional CV building, real-time writing suggestions, ATS optimization, automated career matching, and interactive mock interviews.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
